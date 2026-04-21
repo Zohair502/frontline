@@ -1,0 +1,69 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cover {
+  height: 200px;
+  background: var(--bg-tertiary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 10px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.block {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--border-light) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-xs);
+  height: 14px;
+}
+
+.blockSmall {
+  width: 64px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+}
+
+.blockTiny {
+  width: 36px;
+  height: 12px;
+}
+
+.blockTitle {
+  width: 85%;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.blockAuthor {
+  width: 55%;
+  height: 12px;
+}
+
+.blockFull {
+  width: 100%;
+}
+
+.blockThreeQuarter {
+  width: 72%;
+}

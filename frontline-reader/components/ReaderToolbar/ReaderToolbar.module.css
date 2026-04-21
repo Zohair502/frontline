@@ -1,0 +1,141 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+}
+
+.identity,
+.navCluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backBtn,
+.navBtn,
+.mobileNavBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.bookMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bookTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bookAuthor {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pageForm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  min-height: 38px;
+}
+
+.pageInput {
+  width: 58px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.pageDivider {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.navBtn:disabled,
+.mobileNavBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mobileNav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid var(--border-light);
+}
+
+.mobileNavBtn {
+  min-width: 84px;
+  width: auto;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mobilePagePill {
+  flex: 1;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 10px 14px;
+  }
+
+  .bookAuthor {
+    display: none;
+  }
+
+  .mobileNav {
+    display: flex;
+  }
+}

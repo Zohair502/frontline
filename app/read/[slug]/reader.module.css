@@ -1,0 +1,42 @@
+.reader {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--reader-bg);
+  padding-top: var(--navbar-height);
+}
+
+.initialLoad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: calc(100vh - var(--navbar-height) - 130px);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.loadSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-light);
+  border-top-color: var(--brand-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* PDF content wrapper */
+.pdfWrap {
+  flex: 1;
+  position: relative;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+/* Blurred + non-interactive when lock modal is showing */
+.pdfLocked {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.6;
+}

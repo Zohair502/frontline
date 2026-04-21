@@ -1,0 +1,233 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-book);
+}
+
+/* ── Cover ─────────────────────────────────────────────────── */
+.coverLink {
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.coverWrap {
+  position: relative;
+  /* Book cover aspect ratio — 2:3 portrait */
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.coverImg {
+  object-fit: cover;
+  object-position: center top;
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .coverImg {
+  transform: scale(1.04);
+}
+
+/* Gradient fallback cover */
+.coverFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 16px 18px;
+  overflow: hidden;
+}
+
+.fallbackTexture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.03) 28px,
+      rgba(255,255,255,0.03) 29px
+    );
+  pointer-events: none;
+}
+
+.fallbackTop {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+}
+
+.fallbackTopLine {
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 1px;
+}
+
+.fallbackCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  position: relative;
+}
+
+.fallbackGenre {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.fallbackBottom {
+  position: relative;
+  text-align: center;
+}
+
+.fallbackDivider {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  margin: 0 auto 10px;
+}
+
+.fallbackTitle {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.fallbackAuthor {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+}
+
+/* Left-edge spine shadow */
+.spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.25), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Bottom page-stack illusion */
+.pageEdge {
+  position: absolute;
+  bottom: -3px;
+  left: 4px;
+  right: 4px;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 2px 4px rgba(30, 20, 10, 0.12);
+  z-index: -1;
+}
+
+/* ── Body ───────────────────────────────────────────────────── */
+.body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.genre {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.year {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.titleLink {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.titleLink:hover {
+  color: var(--brand-blue);
+}
+
+.author {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 2px;
+}
+
+.description {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.readBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-blue);
+  text-decoration: none;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  transition: gap var(--transition-fast), opacity var(--transition-fast);
+}
+
+.readBtn:hover {
+  gap: 10px;
+  opacity: 0.8;
+}
